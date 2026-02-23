@@ -1,0 +1,16 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup, defining routes for home page and individual room views with Layout wrapper.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations including fetching rooms, room details, creating rooms, and joining/leaving rooms with automatic cache invalidation.",
+  "frontend/src/components/Layout.tsx": "Application layout component with header featuring hero background image with warm gradient, navigation, authentication button, and footer with caffeine.ai attribution.",
+  "frontend/src/components/AuthButton.tsx": "Authentication button component that displays login/logout controls and user principal information using Internet Identity.",
+  "frontend/src/pages/Home.tsx": "Home page displaying all available chat rooms in a grid layout with create room dialog and empty state handling.",
+  "frontend/src/components/RoomCard.tsx": "Reusable card component displaying room information including name, description, participant count, and creation date with hover effects.",
+  "frontend/src/components/CreateRoomForm.tsx": "Form component for creating new chat rooms with validation for name and description fields.",
+  "frontend/src/pages/RoomView.tsx": "Room detail page showing room information, participant list, join/leave controls, and voice chat interface with WebRTC integration.",
+  "frontend/src/components/ParticipantList.tsx": "Component displaying active participants in a room with avatars, speaking indicators, and real-time audio level detection.",
+  "frontend/src/components/VoiceControls.tsx": "Voice control panel with mute/unmute button, volume slider, and push-to-talk toggle for managing audio settings.",
+  "frontend/src/hooks/useWebRTC.ts": "Custom hook managing WebRTC peer connections, microphone access, audio streams, and connection lifecycle for voice chat.",
+  "frontend/src/hooks/useAudioLevelDetection.ts": "Custom hook using Web Audio API to detect speaking activity from audio streams and identify active speakers in real-time.",
+  "frontend/src/index.css": "Global styles with dark theme OKLCH color system, warm accent colors (orange/amber), and typography definitions.",
+  "frontend/tailwind.config.js": "Tailwind configuration with dark mode support, warm color palette, custom border radius, and extended utilities for the voice chat application."
+}

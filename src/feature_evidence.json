@@ -1,0 +1,166 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-frontend-home-page-displaying-a-grid-or-list-of-available-chat-rooms-with-room-names-descriptions-and-current-participant-counts",
+      "featureTitle": "Create a frontend home page displaying a grid or list of available chat rooms with room names, descriptions, and current participant counts",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/RoomCard.tsx",
+        "frontend/src/pages/Home.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-room-creation-interface-with-form-fields-for-room-name-and-description-allowing-users-to-create-new-chat-rooms",
+      "featureTitle": "Implement a room creation interface with form fields for room name and description, allowing users to create new chat rooms",
+      "files": [
+        "frontend/src/components/CreateRoomForm.tsx",
+        "frontend/src/pages/Home.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-room-view-component-that-displays-room-details-current-participants-list-and-join-leave-buttons",
+      "featureTitle": "Create a room view component that displays room details, current participants list, and join/leave buttons",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ParticipantList.tsx",
+        "frontend/src/pages/RoomView.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-integrate-webrtc-for-peer-to-peer-voice-communication-within-chat-rooms-establishing-audio-connections-between-participants",
+      "featureTitle": "Integrate WebRTC for peer-to-peer voice communication within chat rooms, establishing audio connections between participants",
+      "files": [
+        "frontend/src/hooks/useWebRTC.ts",
+        "frontend/src/pages/RoomView.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-voice-controls-including-mute-unmute-toggle-speaker-volume-adjustment-and-push-to-talk-option",
+      "featureTitle": "Implement voice controls including mute/unmute toggle, speaker volume adjustment, and push-to-talk option",
+      "files": [
+        "frontend/src/components/VoiceControls.tsx",
+        "frontend/src/hooks/useWebRTC.ts",
+        "frontend/src/pages/RoomView.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-visual-indicators-showing-which-participants-are-currently-speaking-using-audio-level-detection",
+      "featureTitle": "Add visual indicators showing which participants are currently speaking using audio level detection",
+      "files": [
+        "frontend/src/components/ParticipantList.tsx",
+        "frontend/src/hooks/useAudioLevelDetection.ts",
+        "frontend/src/hooks/useWebRTC.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-internet-identity-authentication-to-identify-users-across-chat-rooms",
+      "featureTitle": "Implement Internet Identity authentication to identify users across chat rooms",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AuthButton.tsx",
+        "frontend/src/pages/RoomView.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-a-modern-cohesive-visual-theme-with-a-dark-color-palette-featuring-warm-accent-colors-oranges-ambers-or-warm-purples-clean-typography-with-clear-hierarchy-and-rounded-elements-that-create-a-welcoming-communication-focused-interface",
+      "featureTitle": "Design a modern, cohesive visual theme with a dark color palette featuring warm accent colors (oranges, ambers, or warm purples), clean typography with clear hierarchy, and rounded elements that create a welcoming communication-focused interface",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/components/RoomCard.tsx",
+        "frontend/src/components/VoiceControls.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

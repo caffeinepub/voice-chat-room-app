@@ -1,0 +1,203 @@
+{
+  "kind": "build_request",
+  "title": "Build multi-room voice chat application",
+  "projectName": "Voice Chat Rooms",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a backend data model for chat rooms with fields for room ID, room name, description, creation timestamp, and participant list",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Room data structure includes unique ID, name, description, created timestamp",
+        "Participant list tracks active users in each room",
+        "Rooms can be created and retrieved"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement backend methods for creating new chat rooms, listing all available rooms, and retrieving room details",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "createRoom method accepts name and description parameters",
+        "listRooms method returns all available rooms",
+        "getRoom method retrieves details for a specific room ID"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement backend methods for users to join and leave chat rooms, updating the participant list accordingly",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "joinRoom method adds user to room's participant list",
+        "leaveRoom method removes user from room's participant list",
+        "Methods prevent duplicate joins and handle leave for non-participants gracefully"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Create a frontend home page displaying a grid or list of available chat rooms with room names, descriptions, and current participant counts",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Rooms are displayed in an organized layout",
+        "Each room shows name, description, and number of active participants",
+        "Users can click on a room to view details or join"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement a room creation interface with form fields for room name and description, allowing users to create new chat rooms",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Form includes input fields for room name and description",
+        "Create button triggers room creation",
+        "New rooms appear in the room list after creation",
+        "Form validates required fields before submission"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Create a room view component that displays room details, current participants list, and join/leave buttons",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Room view shows room name, description, and creation time",
+        "Participant list displays all active users in the room",
+        "Join button is available when user is not in room",
+        "Leave button is available when user is in room"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Integrate WebRTC for peer-to-peer voice communication within chat rooms, establishing audio connections between participants",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Voice connections are established when users join a room",
+        "Audio streams from all participants are received and played",
+        "Microphone access is requested and handled properly",
+        "Audio connections are cleaned up when users leave"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Implement voice controls including mute/unmute toggle, speaker volume adjustment, and push-to-talk option",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Mute button toggles user's microphone on/off with visual indicator",
+        "Volume slider adjusts output volume for other participants",
+        "Push-to-talk mode option available for controlled speaking",
+        "Visual indicators show who is currently speaking"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Add visual indicators showing which participants are currently speaking using audio level detection",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Speaking indicator appears next to active speaker's name",
+        "Audio level detection triggers visual feedback",
+        "Indicators update in real-time as different users speak"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Implement Internet Identity authentication to identify users across chat rooms",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can authenticate using Internet Identity",
+        "User principal is used to identify participants in rooms",
+        "Authentication state persists across page reloads"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Design a modern, cohesive visual theme with a dark color palette featuring warm accent colors (oranges, ambers, or warm purples), clean typography with clear hierarchy, and rounded elements that create a welcoming communication-focused interface",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Consistent dark theme applied across all pages and components",
+        "Warm accent colors used for interactive elements and highlights",
+        "Typography hierarchy clearly distinguishes headings, body text, and labels",
+        "Rounded corners on cards, buttons, and containers create visual softness",
+        "Color scheme avoids blue and purple unless as secondary accents"
+      ]
+    }
+  ],
+  "constraints": [
+    "WebRTC must be used for voice communication instead of WebSocket-based streaming",
+    "All user identification must use Internet Identity, no custom authentication",
+    "Voice chat must work peer-to-peer without routing audio through the backend"
+  ],
+  "nonGoals": [
+    "Text chat functionality",
+    "Video streaming capabilities",
+    "Screen sharing features",
+    "File sharing or media upload",
+    "Private messaging between users",
+    "Room passwords or access control beyond join/leave",
+    "Recording or playback of conversations",
+    "Mobile app development"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Abstract sound wave or audio waveform pattern for hero background, dark theme with warm gradient overlay (hero-background.dim_1920x400.png)",
+      "Microphone icon in a minimal line art style for mute button (mic-icon.dim_64x64.png)",
+      "Speaker or volume icon in matching line art style for volume controls (speaker-icon.dim_64x64.png)",
+      "Generic user avatar placeholder with warm color scheme (user-avatar.dim_128x128.png)"
+    ],
+    "edits": []
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Voice Chat Rooms Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-4",
+      "summary": "Create home page displaying available chat rooms with details and participant counts",
+      "acceptanceCriteria": [
+        "Rooms are displayed in an organized layout",
+        "Each room shows name, description, and number of active participants",
+        "Users can click on a room to view details or join"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Home.tsx",
+          "operation": "create",
+          "description": "Create home page component that fetches and displays all available chat rooms using getAllRooms backend method. Display rooms in a grid layout showing room name, description, participant count, and creation time. Include click handlers to navigate to individual room views."
+        },
+        {
+          "path": "frontend/src/components/RoomCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable room card component that displays room information (name, description, participant count) with appropriate styling and click interaction. Include the generated user avatar image at frontend/public/assets/generated/user-avatar.dim_128x128.png for participant display."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the Home page component into the app router, setting it as the default route. Include navigation structure for room detail views."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Implement room creation interface with form validation",
+      "acceptanceCriteria": [
+        "Form includes input fields for room name and description",
+        "Create button triggers room creation",
+        "New rooms appear in the room list after creation",
+        "Form validates required fields before submission"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/CreateRoomForm.tsx",
+          "operation": "create",
+          "description": "Create a form component with controlled inputs for room name and description. Implement form validation ensuring required fields are filled. Call createChatRoom backend method on submission and handle success/error states. Refresh room list after successful creation."
+        },
+        {
+          "path": "frontend/src/pages/Home.tsx",
+          "operation": "modify",
+          "description": "Integrate the CreateRoomForm component into the home page layout, positioned above or beside the room list. Include state management to trigger room list refresh after new room creation."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Create room view component with participant list and join/leave controls",
+      "acceptanceCriteria": [
+        "Room view shows room name, description, and creation time",
+        "Participant list displays all active users in the room",
+        "Join button is available when user is not in room",
+        "Leave button is available when user is in room"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/RoomView.tsx",
+          "operation": "create",
+          "description": "Create room detail page component that accepts roomId as route parameter. Fetch room details using getRoomDetails backend method and display room name, description, creation timestamp, and participant list. Implement join/leave button logic calling joinRoom and leaveRoom backend methods with current user's principal. Conditionally render join or leave button based on whether current user is in participants list."
+        },
+        {
+          "path": "frontend/src/components/ParticipantList.tsx",
+          "operation": "create",
+          "description": "Create a component to display the list of active participants in a room. Show user principals with the generated user avatar image at frontend/public/assets/generated/user-avatar.dim_128x128.png. Include visual indicators for speaking state (to be wired in REQ-9)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for RoomView component with dynamic roomId parameter (e.g., /room/:roomId). Ensure navigation from room cards leads to this route."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Integrate WebRTC for peer-to-peer voice communication in chat rooms",
+      "acceptanceCriteria": [
+        "Voice connections are established when users join a room",
+        "Audio streams from all participants are received and played",
+        "Microphone access is requested and handled properly",
+        "Audio connections are cleaned up when users leave"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useWebRTC.ts",
+          "operation": "create",
+          "description": "Create a custom hook for managing WebRTC peer connections. Handle ICE candidate exchange, offer/answer negotiation, and audio stream management. Request microphone permissions using getUserMedia. Establish peer connections for each participant in the room. Clean up connections and stop media streams on unmount or when leaving room."
+        },
+        {
+          "path": "frontend/src/services/signalingService.ts",
+          "operation": "create",
+          "description": "Create a signaling service for WebRTC peer discovery and connection establishment. Implement mechanism for exchanging SDP offers/answers and ICE candidates between peers. This may use a simple polling mechanism or WebSocket-like approach for real-time coordination."
+        },
+        {
+          "path": "frontend/src/pages/RoomView.tsx",
+          "operation": "modify",
+          "description": "Integrate useWebRTC hook into RoomView component. Initialize WebRTC connections when user joins room. Pass participant list to WebRTC hook to establish connections with all peers. Display connection status and handle errors gracefully."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Implement voice controls including mute, volume adjustment, and push-to-talk",
+      "acceptanceCriteria": [
+        "Mute button toggles user's microphone on/off with visual indicator",
+        "Volume slider adjusts output volume for other participants",
+        "Push-to-talk mode option available for controlled speaking",
+        "Visual indicators show who is currently speaking"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/VoiceControls.tsx",
+          "operation": "create",
+          "description": "Create voice controls component with mute/unmute button using the generated mic icon at frontend/public/assets/generated/mic-icon.dim_64x64.png, volume slider using the speaker icon at frontend/public/assets/generated/speaker-icon.dim_64x64.png, and push-to-talk toggle. Implement state management for mute status, volume level, and push-to-talk mode. Connect controls to audio stream tracks to enable/disable microphone and adjust volume."
+        },
+        {
+          "path": "frontend/src/hooks/useWebRTC.ts",
+          "operation": "modify",
+          "description": "Add functions to enable/disable local audio track for mute functionality. Expose methods to adjust remote peer audio volume. Implement push-to-talk by enabling/disabling microphone based on key press events."
+        },
+        {
+          "path": "frontend/src/pages/RoomView.tsx",
+          "operation": "modify",
+          "description": "Integrate VoiceControls component into the room view layout. Position controls prominently for easy access during voice chat."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Add visual indicators for active speakers using audio level detection",
+      "acceptanceCriteria": [
+        "Speaking indicator appears next to active speaker's name",
+        "Audio level detection triggers visual feedback",
+        "Indicators update in real-time as different users speak"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useAudioLevelDetection.ts",
+          "operation": "create",
+          "description": "Create a custom hook that uses Web Audio API to analyze audio streams and detect speaking activity. Use AudioContext and AnalyserNode to monitor audio levels. Return speaking state (boolean or level value) for each participant."
+        },
+        {
+          "path": "frontend/src/components/ParticipantList.tsx",
+          "operation": "modify",
+          "description": "Integrate useAudioLevelDetection hook to detect speaking activity for each participant. Display visual indicator (highlight, icon, or animation) next to speaking participants. Update indicators in real-time as audio levels change."
+        },
+        {
+          "path": "frontend/src/hooks/useWebRTC.ts",
+          "operation": "modify",
+          "description": "Expose audio stream references for each peer connection to enable audio level detection. Provide access to MediaStream objects for analysis."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Implement Internet Identity authentication for user identification",
+      "acceptanceCriteria": [
+        "Users can authenticate using Internet Identity",
+        "User principal is used to identify participants in rooms",
+        "Authentication state persists across page reloads"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useAuth.ts",
+          "operation": "create",
+          "description": "Create a custom hook for managing Internet Identity authentication. Initialize AuthClient, handle login/logout flows, and store authentication state. Expose user principal for use in room join/leave operations. Persist authentication across page reloads using AuthClient's identity restoration."
+        },
+        {
+          "path": "frontend/src/components/AuthButton.tsx",
+          "operation": "create",
+          "description": "Create an authentication button component that displays login button when user is not authenticated and logout button with user principal when authenticated. Use useAuth hook to trigger login/logout actions."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Integrate useAuth hook at the app level to provide authentication context. Include AuthButton component in the app header or navigation bar. Ensure authenticated state is available to all child components via context or props."
+        },
+        {
+          "path": "frontend/src/pages/RoomView.tsx",
+          "operation": "modify",
+          "description": "Use authenticated user's principal when calling joinRoom and leaveRoom backend methods. Display authentication prompt if user attempts to join room without being logged in."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Design modern dark theme with warm accent colors and cohesive typography",
+      "acceptanceCriteria": [
+        "Consistent dark theme applied across all pages and components",
+        "Warm accent colors used for interactive elements and highlights",
+        "Typography hierarchy clearly distinguishes headings, body text, and labels",
+        "Rounded corners on cards, buttons, and containers create visual softness",
+        "Color scheme avoids blue and purple unless as secondary accents"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define dark theme color palette with warm accent colors (oranges, ambers, warm purples) in CSS custom properties. Set dark background colors, light text colors, and accent colors for interactive elements. Establish typography scale with clear hierarchy for headings, body text, and labels. Apply rounded border radius values to create visual softness."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Configure Tailwind theme with dark mode colors, warm accent palette (orange, amber ranges), and rounded border radius values. Define typography scale and font families. Ensure configuration supports the dark theme and warm color scheme consistently."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create a layout component that applies the dark theme background and provides consistent spacing, navigation structure, and branding. Include the generated hero background image at frontend/public/assets/generated/hero-background.dim_1920x400.png in the header section with warm gradient overlay. Ensure layout wraps all pages for consistent styling."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all routes with the Layout component to ensure consistent theme application across all pages."
+        },
+        {
+          "path": "frontend/src/components/RoomCard.tsx",
+          "operation": "modify",
+          "description": "Apply rounded corners, dark theme colors, and warm accent highlights to room cards. Ensure typography hierarchy is clear with larger, bolder text for room names and lighter text for descriptions."
+        },
+        {
+          "path": "frontend/src/components/VoiceControls.tsx",
+          "operation": "modify",
+          "description": "Style voice controls with rounded buttons, warm accent colors for active states, and clear visual indicators. Ensure icons (mic and speaker) render properly with theme colors."
+        }
+      ]
+    }
+  ]
+}
